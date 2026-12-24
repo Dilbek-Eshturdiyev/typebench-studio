@@ -1,0 +1,26 @@
+name: Sync app.js from live site
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-app.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch app.js
+        run: |
+          curl -fsSL https://typebench-studio.netlify.app/app.js -o app.js
+          wc -c app.js
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app.js
+          git diff --cached --quiet || (git commit -m "feat: add TypeBench app logic (app.js)" && git push)
