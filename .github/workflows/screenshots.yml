@@ -1,0 +1,33 @@
+name: Capture screenshots
+
+on:
+  push:
+    paths:
+      - '.github/workflows/screenshots.yml'
+      - '.github/scripts/shots.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install tools
+        run: |
+          npm init -y >/dev/null
+          npm i --no-audit --no-fund playwright sharp
+          npx playwright install --with-deps chromium
+      - name: Take screenshots
+        run: node .github/scripts/shots.mjs
+      - name: Commit screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          git diff --cached --quiet || (git commit -m "docs: add optimized screenshots" && git push)
