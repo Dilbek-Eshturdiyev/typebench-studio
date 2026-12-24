@@ -39,6 +39,8 @@ Loyiha uch tilda ishlaydi: **UZ / RU / EN**. Interfeys, matnlar va xabarlar shu 
 
 ## Ekran rasmlari
 
+Barcha rasmlar yengil: 900px kenglikdagi WebP, jami hajmi **~112 KB**.
+
 | Bosh sahifa | Mashq |
 |---|---|
 | ![Bosh sahifa](docs/screenshots/home.webp) | ![Mashq](docs/screenshots/practice.webp) |
@@ -75,7 +77,7 @@ typebench-studio/
 ├── style.css           # Dizayn, tema va moslashuvchan uslublar
 ├── app.js              # O'yin mantig'i, tahlil, Supabase, tariflar
 ├── docs/
-│   └── screenshots/    # README uchun WebP rasmlar (jamlangan hajmi ~75 KB)
+│   └── screenshots/    # README uchun 8 ta WebP rasm (jami ~112 KB)
 └── README.md
 ```
 
